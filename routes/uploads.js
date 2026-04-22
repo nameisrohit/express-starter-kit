@@ -3,11 +3,11 @@ var Busboy = require('busboy');
 var router = express.Router();
 var path = require('path');
 var fs = require('fs');
-var fileType = require('file-type');
+var fileType = import('file-type');
 
 router.put('/create_dir', (req, res,next) => {
     var location = path.join(__base,'uploads/', 'test/');
-    fs.mkdir(location,0777, (err) => {
+    fs.mkdir(location, (err) => {
         if(err) next(err);
 
         console.log("file created")
